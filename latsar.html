@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Laporan Aktualisasi - KUNCI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset and Basic Setup */
+        :root {
+            --primary-color: #046307; /* Dark, rich green */
+            --secondary-color: #D4AF37; /* Gold */
+            --dark-bg: #1a2e1a; /* Very dark green */
+            --light-bg: #2a402a; /* Lighter dark green for elements */
+            --text-dark: #f5f5dc; /* Beige/Cream text color */
+            --text-light: #ffffff; /* Pure white for accents */
+            --slide-transition: opacity 0.6s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #111; /* Fallback background */
+            color: var(--text-dark);
+            overflow: hidden; /* Mencegah scroll halaman utama */
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Presentation Container */
+        #presentation-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* Slide Styling */
+        .slide {
+            width: 100%;
+            height: 100%;
+            padding: 5%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--slide-transition);
+            background: linear-gradient(rgba(26, 46, 26, 0.97), rgba(26, 46, 26, 0.97)), url('https://images.unsplash.com/photo-1563507192213-7a2e3b26a6b5?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+            overflow-y: auto; /* Allow scrolling on dense slides */
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Slide Content Styling */
+        .slide h1, .slide h3 {
+            font-family: 'Amiri', serif;
+        }
+        
+        .slide h1 {
+            font-size: 3.5rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        
+        .slide h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+        }
+
+        .slide h3 {
+            font-size: 2.8rem;
+            color: var(--secondary-color);
+            align-self: flex-start;
+            width: 100%;
+            text-align: left;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .slide p, .slide li {
+            font-size: 1.2rem;
+            max-width: 800px;
+            line-height: 1.8;
+        }
+        
+        .slide ul {
+            list-style-type: none;
+            text-align: left;
+            margin-top: 1.5rem;
+        }
+
+        .slide li {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="%23D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>') no-repeat left center;
+            padding-left: 40px;
+            margin-bottom: 1rem;
+        }
+
+        /* Chapter Icon Animation */
+        .chapter-icon {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 1.5rem;
+            opacity: 0; /* Start hidden for animation */
+        }
+        
+        .slide.active .chapter-icon {
+            animation: fadeInScale 1s ease-out forwards;
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Specific Slide Styles */
+        .title-slide {
+            background: linear-gradient(rgba(26, 46, 26, 0.85), rgba(26, 46, 26, 0.9)), url('https://images.unsplash.com/photo-1563507192213-7a2e3b26a6b5?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+            color: var(--text-light);
+        }
+        .title-slide h1 {
+            color: var(--text-light);
+            border-bottom: 4px solid var(--secondary-color);
+            padding-bottom: 1rem;
+        }
+        .title-slide h2 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+        .title-slide .institution {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .title-slide .photo-container {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+            justify-content: center;
+        }
+        .title-slide .photo-circle, .mentor-photo-circle {
+            text-align: center;
+            color: var(--text-dark);
+        }
+        .title-slide .photo-circle img, .mentor-photo-circle img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--secondary-color);
+            object-fit: cover;
+            margin-bottom: 1rem;
+            background-color: var(--light-bg);
+        }
+        .title-slide .photo-circle p, .mentor-photo-circle p {
+            font-size: 1rem;
+            line-height: 1.4;
+            max-width: 200px; /* To prevent long names from breaking layout */
+        }
+        .title-slide .photo-circle p strong, .mentor-photo-circle p strong {
+            color: var(--text-light);
+        }
+
+        .content-split-image {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+            align-items: center;
+            width: 100%;
+            max-width: 1000px;
+        }
+        .content-split-image img {
+            width: 100%;
+            border-radius: 10px;
+            border: 3px solid var(--secondary-color);
+            background-color: var(--light-bg);
+        }
+        .content-split-image p {
+            text-align: justify;
+            font-size: 1.1rem;
+        }
+        
+        .sub-heading {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Amiri', serif;
+        }
+
+        /* Table Styling for Slides */
+        .slide-table {
+            width: 100%;
+            max-width: 950px;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            background-color: var(--light-bg);
+        }
+        .slide-table th, .slide-table td {
+            border: 1px solid var(--primary-color);
+            padding: 10px;
+            text-align: left;
+        }
+        .slide-table th {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+        }
+        .slide-table tr:nth-child(even) {
+            background-color: #2f4f2f;
+        }
+        .slide-table td:first-child, .slide-table td:not(:nth-child(2)) {
+            text-align: center;
+        }
+        .slide-table tr.highlight {
+            background-color: #385938;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        /* Activity List Styling */
+        .activity-list {
+            list-style-type: none;
+            counter-reset: activity-counter;
+            width: 100%;
+            max-width: 900px;
+            padding-left: 0;
+        }
+
+        .activity-list li {
+            counter-increment: activity-counter;
+            margin-bottom: 1.5rem;
+            padding-left: 60px;
+            position: relative;
+            background: none;
+            text-align: left;
+        }
+
+        .activity-list li::before {
+            content: counter(activity-counter);
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary-color);
+            color: var(--dark-bg);
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+
+        .activity-list li strong {
+            display: block;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+        .activity-list p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        /* Substansi List Styling */
+        .substansi-list {
+            list-style-type: none;
+            padding-left: 0;
+            width: 100%;
+            max-width: 900px;
+            text-align: left;
+        }
+        .substansi-list > li {
+            background: none;
+            padding-left: 0;
+            margin-bottom: 1rem;
+        }
+        .substansi-list > li > strong {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .substansi-list > li > p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-left: 20px;
+        }
+        .substansi-list > li > p > strong {
+            color: var(--text-light);
+        }
+
+        /* Matrix Styling */
+        .matrix-item {
+            width: 100%;
+            max-width: 1000px;
+            text-align: left;
+            background: var(--light-bg);
+            border-left: 5px solid var(--secondary-color);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .matrix-item h4 {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        .matrix-item-content {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+        .evidence-photo img {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid var(--secondary-color);
+            background-color: var(--dark-bg);
+        }
+        .matrix-details {
+            font-size: 1rem;
+        }
+        .matrix-details strong {
+            color: var(--text-light);
+        }
+        .matrix-details ul {
+            list-style-position: inside;
+            list-style-type: disc;
+            padding-left: 0;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .matrix-details ul li {
+            background: none;
+            padding-left: 5px;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .matrix-details p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .ebook-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--dark-bg);
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .ebook-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Navigation Controls */
+        #controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: 2px solid var(--secondary-color);
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .nav-btn:hover {
+            background-color: #067d0a;
+        }
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+        .nav-btn:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+            border-color: #777;
+        }
+
+        /* Slide Counter */
+        #slide-counter {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1rem;
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            z-index: 1000;
+        }
+
+        /* Logo Container */
+        #logo-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 80px;
+            height: 80px;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .slide { padding: 8% 5%;}
+            .slide h1 { font-size: 2.5rem; }
+            .slide h2 { font-size: 1.2rem; }
+            .slide h3 { font-size: 1.8rem; }
+            .slide p, .slide li { font-size: 1rem; }
+            #controls { bottom: 10px; right: 10px; }
+            .nav-btn { padding: 8px 15px; font-size: 0.9rem; }
+            #slide-counter { bottom: 10px; padding: 8px 12px; font-size: 0.9rem;}
+            #logo-container { width: 60px; height: 60px; bottom: 10px; left: 10px; }
+            .title-slide .photo-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                margin-top: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+            .title-slide .photo-circle img {
+                width: 120px;
+                height: 120px;
+            }
+            .content-split-image {
+                grid-template-columns: 1fr;
+            }
+            .matrix-item-content {
+                grid-template-columns: 1fr;
+            }
+            .slide-table { font-size: 0.7rem; }
+            .slide-table th, .slide-table td { padding: 5px; }
+            .activity-list li strong {font-size: 1.1rem;}
+            .activity-list p {font-size: 0.9rem;}
+            .matrix-item h4 {font-size: 1.1rem;}
+            .matrix-details p, .matrix-details ul li {font-size: 0.9rem;}
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="presentation-container">
+        <!-- Slide 1: Judul -->
+        <section class="slide active title-slide">
+            <h2>Laporan Aktualisasi Nilai-Nilai Dasar Profesi PNS</h2>
+            <h1>AKSELERASI PEMAHAMAN BIMWIN MELALUI REWARD BUKU SAKU “KUNCI”</h1>
+            
+            <div class="photo-container">
+                <div class="photo-circle">
+                    <img src="Foto Fadli Azis (2).jpg" alt="Foto Penulis" onerror="this.onerror=null;this.src='https://placehold.co/150x150/f5f5dc/1a2e1a?text=Foto'">
+                    <p><strong>Fadli Azis Darmansyah, S.AG</strong><br>Penulis</p>
+                </div>
+            </div>
+
+            <p class="institution">Peserta Latsar CPNS Golongan III Angkatan XLIV<br>Balai Pendidikan dan Pelatihan Keagamaan Banjarmasin<br>Kementerian Agama RI - Tahun 2025</p>
+        </section>
+
+        <!-- Slide 2: Ucapan Terima Kasih -->
+        <section class="slide">
+            <h3>Ucapan Terima Kasih</h3>
+             <div class="mentor-photo-circle" style="margin-bottom: 1.5rem;">
+                <img src="mentor.jpeg" alt="Foto Mentor" onerror="this.onerror=null;this.src='https://placehold.co/150x150/f5f5dc/1a2e1a?text=Foto'">
+                <p><strong>H.Maryanto,S.Ag</strong><br>Mentor</p>
+            </div>
+            <p style="text-align: center; font-style: italic; max-width: 800px; font-size: 1.1rem; line-height: 1.7;">
+                "Dengan segala kerendahan hati, penulis menghaturkan terima kasih yang tulus kepada mentor, <strong>H. Maryanto, S.Ag</strong>, atas bimbingan, arahan, dan dukungan yang tak ternilai selama proses penyusunan laporan aktualisasi ini. Semoga setiap ilmu yang diberikan menjadi ladang amal jariyah."
+            </p>
+        </section>
+
+        <!-- Slide Baru: Ucapan Terima Kasih Coach -->
+        <section class="slide">
+            <h3>Ucapan Terima Kasih</h3>
+             <div class="mentor-photo-circle" style="margin-bottom: 1.5rem;">
+                <img src="coach.jpg" alt="Foto Coach" onerror="this.onerror=null;this.src='https://placehold.co/150x150/f5f5dc/1a2e1a?text=Foto'">
+                <p><strong>Abdul Hamid,SPd.I.,M.Pd.I.</strong><br>Coach</p>
+            </div>
+            <p style="text-align: center; font-style: italic; max-width: 800px; font-size: 1.1rem; line-height: 1.7;">
+                "Terima kasih yang mendalam juga penulis sampaikan kepada Coach, <strong>Abdul Hamid,SPd.I.,M.Pd.I.</strong>, yang dengan sabar memberikan masukan konstruktif dan motivasi. Bimbingan Coach telah membuka wawasan dan menyempurnakan setiap langkah dalam penyelesaian laporan ini."
+            </p>
+        </section>
+
+        <!-- Slide 4: BAB I PENDAHULUAN -->
+        <section class="slide">
+            <svg class="chapter-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="var(--secondary-color)" stroke="var(--dark-bg)" stroke-width="1">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <h3 style="text-align: center; border-bottom: none; font-size: 2rem; margin-bottom: 0;">BAB I</h3>
+            <h1 style="text-align: center;">PENDAHULUAN</h1>
+        </section>
+
+        <!-- Slide 5: Latar Belakang 1/3 -->
+        <section class="slide">
+            <h3>Latar Belakang (1/3)</h3>
+            <p style="text-align: justify; max-width: 900px;">
+                Aparatur Sipil Negara (ASN) berfungsi sebagai pelaksana kebijakan, pelayan publik, dan pemersatu bangsa (UU No. 20/2023). Untuk itu, diperlukan ASN profesional dan berkarakter, yang dibentuk melalui Latsar CPNS dengan internalisasi nilai BerAKHLAK.
+                <br><br>
+                Kementerian Agama, melalui KUA, memiliki tugas vital dalam membina fondasi keluarga sesuai amanat UU No. 16/2019 tentang Perkawinan, dengan tujuan membentuk keluarga bahagia dan kekal.
+            </p>
+        </section>
+
+        <!-- Slide 6: Latar Belakang 2/3 -->
+        <section class="slide">
+            <h3>Latar Belakang (2/3)</h3>
+            <p style="margin-bottom: 2rem;">Observasi di KUA Kecamatan Sesayap menemukan tantangan dalam pelaksanaan Bimbingan Perkawinan (Bimwin):</p>
+            <ul style="max-width: 900px;">
+                <li>Materi lisan sulit diingat catin dalam waktu singkat.</li>
+                <li>Bimwin masih dianggap sebatas formalitas administratif.</li>
+                <li>Belum tersedianya media pembelajaran yang ringkas dan portabel sebagai rujukan pasca-bimbingan.</li>
+            </ul>
+        </section>
+
+        <!-- Slide 6: Latar Belakang 3/3 -->
+        <section class="slide">
+            <h3>Latar Belakang (3/3)</h3>
+            <p style="max-width: 900px; text-align: justify; margin-bottom: 2rem;">
+                Kesenjangan antara tujuan ideal Bimwin dengan realitas pemahaman catin ini memerlukan solusi inovatif. Pemahaman komitmen pernikahan adalah kunci ketahanan keluarga.
+            </p>
+            <p style="font-size: 1.5rem; font-weight: 600; border: 2px solid var(--secondary-color); padding: 20px; border-radius: 10px; max-width: 900px; background-color: #2a402a;">
+                "AKSELERASI PEMAHAMAN BIMWIN MELALUI REWARD BUKU SAKU 'KUNCI' (KOMITMEN NIKAH CERDAS DAN IDEAL)"
+            </p>
+        </section>
+
+        <!-- Slide 7: Tujuan Aktualisasi -->
+        <section class="slide">
+            <h3>Tujuan Aktualisasi</h3>
+            <ul style="max-width: 900px;">
+                <li>Merancang media edukasi inovatif berupa Buku Saku "KUNCI".</li>
+                <li>Meningkatkan efektivitas dan daya tarik penyampaian materi Bimwin.</li>
+                <li>Mewujudkan akselerasi pemahaman materi sebagai bekal membangun keluarga kokoh.</li>
+            </ul>
+        </section>
+
+        <!-- Slide 8: Manfaat Aktualisasi 1/2 -->
+        <section class="slide">
+            <h3>Manfaat Aktualisasi (1/2)</h3>
+            <div class="content-split-image" style="grid-template-columns: 1fr 1fr; gap: 2rem; align-items: flex-start;">
+                <div style="text-align: left;">
+                    <h4 class="sub-heading">Bagi Peserta Latsar</h4>
+                    <ul>
+                        <li>Mengimplementasikan nilai BerAKHLAK.</li>
+                        <li>Mengembangkan kompetensi berpikir kritis & kreatif.</li>
+                        <li>Membentuk pribadi ASN yang proaktif & inovatif.</li>
+                    </ul>
+                </div>
+                <div style="text-align: left;">
+                    <h4 class="sub-heading">Bagi Unit Kerja (KUA)</h4>
+                    <ul>
+                        <li>Memiliki produk inovasi (Buku Saku "KUNCI").</li>
+                        <li>Meningkatkan kualitas layanan Bimbingan Perkawinan.</li>
+                        <li>Menguatkan citra positif KUA sebagai lembaga modern.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Slide 9: Manfaat Aktualisasi 2/2 -->
+        <section class="slide">
+            <h3>Manfaat Aktualisasi (2/2)</h3>
+             <div class="content-split-image" style="grid-template-columns: 1fr 1fr; gap: 2rem; align-items: flex-start;">
+                <div style="text-align: left;">
+                    <h4 class="sub-heading">Bagi Organisasi (Kemenag)</h4>
+                    <ul>
+                        <li>Mendukung visi & misi penguatan keluarga.</li>
+                        <li>Menjadi referensi (best practice) bagi KUA lain.</li>
+                        <li>Mewujudkan budaya kerja ASN yang inovatif.</li>
+                    </ul>
+                </div>
+                <div style="text-align: left;">
+                    <h4 class="sub-heading">Bagi Stakeholder (Catin)</h4>
+                    <ul>
+                        <li>Memperoleh pemahaman yang lebih mendalam.</li>
+                        <li>Mendapatkan media rujukan praktis.</li>
+                        <li>Memiliki bekal pengetahuan yang lebih kuat.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: Ruang Lingkup -->
+        <section class="slide">
+            <h3>Ruang Lingkup</h3>
+            <ul style="max-width: 900px;">
+                <li><strong>Subjek Kajian:</strong> Proses Bimbingan Perkawinan (Bimwin) bagi calon pengantin.</li>
+                <li><strong>Objek Kajian:</strong> Pembuatan dan implementasi Buku Saku "KUNCI".</li>
+                <li><strong>Lokasi:</strong> Kantor Urusan Agama (KUA) Kecamatan Sesayap, Kabupaten Tana Tidung.</li>
+                <li><strong>Waktu:</strong> Selama masa habituasi Pelatihan Dasar (Latsar) CPNS.</li>
+            </ul>
+        </section>
+
+        <!-- Slide 11: BAB II -->
+        <section class="slide">
+            <svg class="chapter-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="var(--secondary-color)" stroke="var(--dark-bg)" stroke-width="1">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <h3 style="text-align: center; border-bottom: none; font-size: 2rem; margin-bottom: 0;">BAB II</h3>
+            <h1 style="text-align: center;">DESKRIPSI AKTUALISASI</h1>
+        </section>
+
+        <!-- Slide 12: Profil Organisasi -->
+        <section class="slide">
+            <h3>Profil Organisasi</h3>
+            <div class="content-split-image">
+                <div>
+                    <img src="KUA Sesayap.jpeg" alt="Foto Gedung KUA Sesayap" onerror="this.onerror=null;this.src='https://placehold.co/400x300/f5f5dc/1a2e1a?text=Gedung'">
+                </div>
+                <div>
+                    <p>
+                        Kantor Urusan Agama (KUA) Kecamatan Sesayap adalah unit kerja terdepan Kementerian Agama yang berlokasi di Jalan Ahmad Yani, Tideng Pale, di bawah naungan Kemenag Kabupaten Tana Tidung. KUA Sesayap bertugas melaksanakan sebagian tugas pemerintah di bidang urusan agama Islam, meliputi pelayanan nikah rujuk, pembinaan keluarga sakinah, bimbingan zakat, wakaf, produk halal, hingga manasik haji. Dipimpin oleh seorang Kepala, KUA memegang peranan strategis sebagai pusat layanan keagamaan bagi masyarakat Kecamatan Sesayap.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13: Visi & Misi -->
+        <section class="slide">
+            <h3>Visi & Misi Organisasi</h3>
+            <p style="font-style: italic; font-size: 1.5rem; margin-bottom: 2rem; border-left: 5px solid var(--secondary-color); padding-left: 1rem; text-align: left; max-width: 900px;">"Terwujudnya Masyarakat Kecamatan Sesayap yang Taat beragama, rukun, cerdas, mandiri dan sejahtera lahir dan batin."</p>
+            <ul style="max-width: 900px;">
+                <li>Meningkatkan Kualitas pelayanan nikah dan rujuk.</li>
+                <li>Meningkatkan kualitas bimbingan keluarga sakinah dan penerangan islam.</li>
+                <li>Meningkatkan kualitas pelayanan informasi dan bimbingan haji, hisab rukyat, kemasjidan, serta pengembangan zakat dan wakaf.</li>
+                <li>Meningkatkan peran lembaga keagamaan dan kemitraan umat.</li>
+                <li>Meningkatkan peran KUA pada koordinasi lintas sektoral.</li>
+            </ul>
+        </section>
+
+        <!-- Slide 14: Nilai-Nilai Organisasi -->
+        <section class="slide">
+            <h3>Nilai-Nilai Organisasi: SABAR</h3>
+            <p>Melayani dengan SABAR</p>
+            <ul style="max-width: 900px;">
+                <li><strong>S</strong>enyum dan Santun dalam Menyapa</li>
+                <li><strong>A</strong>manah dan Tanggung Jawab</li>
+                <li><strong>B</strong>ersih dan Melayani</li>
+                <li><strong>A</strong>kuntable dan Professional</li>
+                <li><strong>R</strong>ajin, Tertib dan Rapi</li>
+            </ul>
+        </section>
+
+        <!-- Slide 15: Struktur Organisasi -->
+        <section class="slide">
+            <h3>Struktur Organisasi</h3>
+            <div style="width: 80%; max-width: 800px; border: 2px dashed var(--secondary-color); padding: 20px; border-radius: 10px; background-color: var(--light-bg);">
+                <img src="struktur organisasi.png" alt="Struktur Organisasi KUA Sesayap" style="width:100%; height:auto; border-radius: 5px;" onerror="this.onerror=null;this.src='https://placehold.co/700x400/f5f5dc/1a2e1a?text=Bagan'">
+                 <p style="margin-top: 1rem; font-style: italic;">Gambar 1. Struktur Organisasi KUA</p>
+            </div>
+        </section>
+
+        <!-- Slide 16: Gagasan Inovatif "KUNCI" -->
+        <section class="slide">
+            <h3>Gagasan Inovatif: "KUNCI"</h3>
+            <p>Memperkenalkan <strong>"KUNCI"</strong> (Komitmen Nikah Cerdas dan Ideal), sebuah program akselerasi pemahaman Bimwin melalui pendekatan *reward* (penghargaan).</p>
+            <ul>
+                <li>Memberikan Buku Saku "KUNCI" sebagai reward kepada catin yang aktif dan partisipatif.</li>
+                <li>Buku saku berisi ringkasan materi Bimwin yang esensial, praktis, dan mudah dipahami.</li>
+                <li>Mengubah paradigma belajar pasif menjadi aktif dan berorientasi pada tujuan.</li>
+            </ul>
+        </section>
+        
+        <!-- Slide 17: Latar Belakang Gagasan -->
+        <section class="slide">
+            <h3>Latar Belakang Gagasan</h3>
+            <ul>
+                <li>Rendahnya pemahaman mendalam calon pengantin (catin) terhadap materi Bimbingan Perkawinan (Bimwin).</li>
+                <li>Materi Bimwin yang padat seringkali sulit diserap dalam waktu singkat.</li>
+                <li>Perlunya metode inovatif untuk meningkatkan retensi dan engagement catin terhadap materi.</li>
+                <li>Menciptakan bekal pernikahan yang kuat untuk membangun keluarga sakinah.</li>
+            </ul>
+        </section>
+
+        <!-- Slide 18: Detail Buku Saku -->
+        <section class="slide">
+            <h3>Buku Saku "KUNCI"</h3>
+            <p>Bukan sekadar buku, melainkan pegangan praktis calon pengantin. Dirancang dengan desain modern dan bahasa yang mudah dicerna.</p>
+            <ul>
+                <li><strong>Komitmen:</strong> Panduan membangun fondasi janji suci yang kokoh.</li>
+                <li><strong>Nikah Cerdas:</strong> Ringkasan hak & kewajiban, manajemen keuangan, dan kesehatan.</li>
+                <li><strong>Ideal:</strong> Tips praktis mencapai keluarga sakinah, mawaddah, warahmah.</li>
+                <li>Berisi checklist kesiapan, tips komunikasi, dan info penting layanan KUA.</li>
+            </ul>
+        </section>
+        
+        <!-- Slide 19: Keterkaitan Substansi -->
+        <section class="slide">
+             <h3 style="font-size: 2.5rem;">Keterkaitan Substansi (1/4)</h3>
+             <ul class="substansi-list">
+                <li>
+                    <strong>1. Koordinasi Awal dengan Mentor/Atasan</strong>
+                    <p><strong>Kolaboratif & Harmonis:</strong> Bekerja sama dengan mentor secara terbuka dan saling menghargai. <strong>Manajemen ASN:</strong> Memastikan kegiatan selaras dengan tujuan organisasi.</p>
+                </li>
+                 <li>
+                    <strong>2. Studi Literatur dan Pengumpulan Referensi</strong>
+                    <p><strong>Kompeten:</strong> Meningkatkan kapabilitas diri dengan terus belajar. <strong>Akuntabel:</strong> Menggunakan sumber yang valid dan dapat dipertanggungjawabkan. <strong>Manajemen ASN:</strong> Memastikan layanan berbasis data akurat.</p>
+                </li>
+             </ul>
+        </section>
+
+        <!-- Slide 20: Keterkaitan Substansi -->
+        <section class="slide">
+             <h3 style="font-size: 2.5rem;">Keterkaitan Substansi (2/4)</h3>
+             <ul class="substansi-list">
+                <li>
+                    <strong>3. Menyusun Naskah Konten Buku Saku</strong>
+                    <p><strong>Kompeten & Akuntabel:</strong> Menunjukkan keahlian dalam menyusun naskah yang bermanfaat dan bertanggung jawab atas isinya. <strong>Manajemen ASN:</strong> Wujud nyata layanan edukasi berkualitas.</p>
+                </li>
+                 <li>
+                    <strong>4. Membuat Desain dan Tata Letak (Layout)</strong>
+                    <p><strong>Adaptif:</strong> Merancang desain menarik sebagai inovasi. <strong>Berorientasi Pelayanan:</strong> Memenuhi kebutuhan catin dengan produk yang menyenangkan. <strong>Smart ASN:</strong> Menerapkan kreativitas untuk layanan modern.</p>
+                </li>
+             </ul>
+        </section>
+
+        <!-- Slide 21: Keterkaitan Substansi -->
+        <section class="slide">
+             <h3 style="font-size: 2.5rem;">Keterkaitan Substansi (3/4)</h3>
+             <ul class="substansi-list">
+                <li>
+                    <strong>5. Mencetak dan Menyiapkan Buku Saku</strong>
+                    <p><strong>Akuntabel & Kompeten:</strong> Bertanggung jawab menggunakan aset negara dan cermat menghasilkan produk berkualitas. <strong>Manajemen ASN:</strong> Mencerminkan efisiensi sumber daya.</p>
+                </li>
+                 <li>
+                    <strong>6. Implementasi dan Sosialisasi Gagasan</strong>
+                    <p><strong>Berorientasi Pelayanan, Harmonis, & Loyal:</strong> Memberikan layanan prima dalam suasana kondusif untuk menjaga nama baik instansi. <strong>Manajemen ASN:</strong> Puncak pelaksanaan fungsi sebagai pelayan publik.</p>
+                </li>
+             </ul>
+        </section>
+
+        <!-- Slide 22: Keterkaitan Substansi -->
+        <section class="slide">
+             <h3 style="font-size: 2.5rem;">Keterkaitan Substansi (4/4)</h3>
+             <ul class="substansi-list">
+                <li>
+                    <strong>7. Pembuatan E-book dan Peluncurannya</strong>
+                    <p><strong>Akuntabel & Berorientasi Pelayanan:</strong> Bertanggung jawab atas kualitas produk digital dan menyediakan kemudahan akses. <strong>Smart ASN:</strong> Wujud nyata literasi digital dan inovasi layanan publik.</p>
+                </li>
+                 <li>
+                    <strong>8. Penyusunan Laporan Akhir Aktualisasi</strong>
+                    <p><strong>Kompeten & Loyal:</strong> Menyelesaikan tugas laporan sesuai standar sebagai wujud dedikasi. <strong>Manajemen ASN:</strong> Pelaporan sebagai bukti fundamental kinerja ASN.</p>
+                </li>
+             </ul>
+        </section>
+
+        <!-- Slide 23: Rencana Aktualisasi -->
+        <section class="slide">
+            <h3>Rencana Aktualisasi</h3>
+            <table class="slide-table" style="font-size: 0.8rem; max-width: 1000px;">
+                <thead>
+                    <tr>
+                        <th rowspan="2">No.</th>
+                        <th rowspan="2">Kegiatan</th>
+                        <th colspan="4">Bulan Agustus</th>
+                        <th rowspan="2">Bukti Fisik</th>
+                    </tr>
+                    <tr>
+                        <th>Minggu ke-1</th>
+                        <th>Minggu ke-2</th>
+                        <th>Minggu ke-3</th>
+                        <th>Minggu ke-4</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.</td>
+                        <td style="text-align: left;">Melakukan Koordinasi Awal dengan Mentor</td>
+                        <td>✓</td><td></td><td></td><td></td>
+                        <td style="text-align: left;">Lembar konsultasi</td>
+                    </tr>
+                    <tr>
+                        <td>2.</td>
+                        <td style="text-align: left;">Melakukan Studi Literatur</td>
+                        <td>✓</td><td></td><td></td><td></td>
+                        <td style="text-align: left;">Kumpulan referensi</td>
+                    </tr>
+                     <tr>
+                        <td>3.</td>
+                        <td style="text-align: left;">Menyusun Naskah Konten Buku Saku</td>
+                        <td></td><td>✓</td><td></td><td></td>
+                        <td style="text-align: left;">Draf final naskah</td>
+                    </tr>
+                     <tr>
+                        <td>4.</td>
+                        <td style="text-align: left;">Membuat Desain dan Tata Letak</td>
+                        <td></td><td>✓</td><td></td><td></td>
+                        <td style="text-align: left;">File desain final</td>
+                    </tr>
+                     <tr>
+                        <td>5.</td>
+                        <td style="text-align: left;">Mencetak dan Menyiapkan Buku Saku</td>
+                        <td></td><td></td><td>✓</td><td></td>
+                        <td style="text-align: left;">Buku saku tercetak</td>
+                    </tr>
+                     <tr>
+                        <td>6.</td>
+                        <td style="text-align: left;">Implementasi Bimbingan & Sosialisasi</td>
+                        <td></td><td></td><td>✓</td><td></td>
+                        <td style="text-align: left;">Dokumentasi sesi</td>
+                    </tr>
+                     <tr>
+                        <td>7.</td>
+                        <td style="text-align: left;">Pembuatan dan Peluncuran E-book</td>
+                        <td></td><td></td><td></td><td>✓</td>
+                        <td style="text-align: left;">Survei Kepuasan</td>
+                    </tr>
+                     <tr>
+                        <td>8.</td>
+                        <td style="text-align: left;">Penyusunan Laporan Akhir</td>
+                        <td></td><td></td><td></td><td>✓</td>
+                        <td style="text-align: left;">Laporan Akhir Final</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="font-size: 0.9rem; max-width: 1000px; text-align: left; margin-top: 1rem;"><strong>Keterangan:</strong> Jadwal bersifat tentatif dan dapat disesuaikan dengan kondisi di lapangan.</p>
+        </section>
+
+        <!-- Slide 24: Bab III Title -->
+        <section class="slide">
+            <svg class="chapter-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="var(--secondary-color)" stroke="var(--dark-bg)" stroke-width="1">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <h3 style="text-align: center; border-bottom: none; font-size: 2rem; margin-bottom: 0;">BAB III</h3>
+            <h1 style="text-align: center;">PELAKSANAAN AKTUALISASI</h1>
+        </section>
+
+        <!-- Slide 25: Matriks Kegiatan 1-2 -->
+        <section class="slide">
+            <h3 style="font-size: 2.5rem;">Matriks Aktualisasi (1/4)</h3>
+            <div class="matrix-item">
+                <h4>1. Melakukan Koordinasi Awal dengan Mentor/Atasan</h4>
+                <div class="matrix-item-content">
+                    <div class="evidence-photo">
+                        <img src="eviden week 1.jpg" alt="Foto Dokumentasi Koordinasi" onerror="this.onerror=null;this.src='https://placehold.co/400x300/f5f5dc/1a2e1a?text=Eviden'">
+                    </div>
+                    <div class="matrix-details">
+                        <strong>Tahapan Kegiatan:</strong>
+                        <ul>
+                            <li>Menyiapkan bahan diskusi awal.</li>
+                            <li>Menghadap mentor untuk menjelaskan gagasan.</li>
+                            <li>Meminta saran, masukan, dan persetujuan.</li>
+                        </ul>
+                        <strong>Output/Hasil:</strong>
+                        <ul>
+                            <li>Lembar konsultasi, Notulensi/catatan arahan, Dokumentasi (foto).</li>
+                        </ul>
+                        <strong>Nilai-nilai Dasar PNS:</strong>
+                        <p><strong>Kolaboratif, Harmonis, Manajemen ASN.</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div class="matrix-item">
+                <h4>2. Melakukan Studi Literatur dan Pengumpulan Referensi</h4>
+                 <div class="matrix-item-content">
+                    <div class="evidence-photo">
+                        <img src="keg 2.png" alt="Foto Dokumentasi Studi Literatur" onerror="this.onerror=null;this.src='https://placehold.co/400x300/f5f5dc/1a2e1a?text=Eviden'">
+                    </div>
+                    <div class="matrix-details">
+                        <strong>Tahapan Kegiatan:</strong>
+                        <ul>
+                            <li>Mencari peraturan, buku, dan jurnal terkait.</li>
+                            <li>Meringkas poin-poin penting dari referensi.</li>
+                        </ul>
+                        <strong>Output/Hasil:</strong>
+                        <ul>
+                            <li>Kumpulan referensi, Ringkasan materi, Data pendukung.</li>
+                        </ul>
+                        <strong>Nilai-nilai Dasar PNS:</strong>
+                        <p><strong>Kompeten, Akuntabel, Manajemen ASN.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 26: Matriks Kegiatan 3-4 -->
+        <section class="slide">
+            <h3 style="font-size: 2.5rem;">Matriks Aktualisasi (2/4)</h3>
+            <div class="matrix-item">
+                <h4>3. Menyusun Naskah Konten Buku Saku "KUNCI"</h4>
+                 <div class="matrix-item-content">
+                    <div class="evidence-photo">
+                        <img src="kegiatan 3.png" alt="Foto Dokumentasi Penyusunan Naskah" onerror="this.onerror=null;this.src='https://placehold.co/400x300/f5f5dc/1a2e1a?text=Eviden'">
+                    </div>
+                    <div class="matrix-details">
+                        <strong>Tahapan Kegiatan:</strong>
+                        <ul>
+                            <li>Menyusun kerangka (outline) isi buku.</li>
+                            <li>Menulis naskah materi secara sistematis.</li>
+                        </ul>
+                        <strong>Output/Hasil:</strong>
+                        <ul>
+                            <li>Kerangka isi buku saku, Draf final naskah materi.</li>
+                        </ul>
+                        <strong>Nilai-nilai Dasar PNS:</strong>
+                        <p><strong>Kompeten, Akuntabel, Manajemen ASN.</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div class="matrix-item">
+                <h4>4. Membuat Desain dan Tata Letak (Layout)</h4>
+                 <div class="matrix-item-content">
+                    <div class="evidence-photo">
+                        <img src="kegiatan 4.png" alt="Foto Dokumentasi Desain" onerror="this.onerror=null;this.src='https://placehold.co/400x300/f5f5dc/1a2e1a?text=Eviden'">
+                    </div>
+                    <div class="matrix-details">
+                        <strong>Tahapan Kegiatan:</strong>
+                        <ul>
+                            <li>Membuat draf desain dan tata letak.</li>
+                            <li>Melakukan finalisasi desain agar menarik.</li>
+                        </ul>
+                        <strong>Output/Hasil:</strong>
+                        <ul>
+                            <li>Draf desain awal, File desain final (softcopy).</li>
+                        </ul>
+                        <strong>Nilai-nilai Dasar PNS:</strong>
+                        <p><strong>Adaptif, Berorientasi Pelayanan, Smart ASN.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 27: Matriks Kegiatan 5-6 -->
+        <section class="slide">
+            <h3 style="font-size: 2.5rem;">Matriks Aktualisasi (3/4)</h3>
+            <div class="matrix-item">
+                <h4>5. Mencetak dan Menyiapkan Buku Saku</h4>
+                <div class="matrix-item-content">
+                    <div class="evidence-photo">
+                        <img src="kegiatan 5.png" alt="Foto Dokumentasi Cetak" onerror="this.onerror=null;this.src='https://placehold.co/400x300/f5f5dc/1a2e1a?text=Eviden'">
+                    </div>
+                    <div class="matrix-details">
+                        <strong>Tahapan Kegiatan:</strong>
+                        <ul>
+                            <li>Meminta izin penggunaan fasilitas kantor.</li>
+                            <li>Melakukan proses pencetakan & finishing.</li>
+                        </ul>
+                        <strong>Output/Hasil:</strong>
+                        <ul>
+                            <li>Dokumentasi proses, Buku saku "KUNCI" tercetak.</li>
+                        </ul>
+                        <strong>Nilai-nilai Dasar PNS:</strong>
+                        <p><strong>Akuntabel, Kompeten, Manajemen ASN.</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div class="matrix-item">
+                <h4>6. Implementasi dan Sosialisasi Gagasan</h4>
+                <div class="matrix-item-content">
+                    <div class="evidence-photo">
+                        <img src="keg 6.jpg" alt="Foto Dokumentasi Implementasi" onerror="this.onerror=null;this.src='https://placehold.co/400x300/f5f5dc/1a2e1a?text=Eviden'">
+                    </div>
+                    <div class="matrix-details">
+                        <strong>Tahapan Kegiatan:</strong>
+                        <ul>
+                            <li>Menjelaskan manfaat buku saku kepada catin.</li>
+                            <li>Melaksanakan Bimwin interaktif & memberikan reward.</li>
+                        </ul>
+                        <strong>Output/Hasil:</strong>
+                        <ul>
+                            <li>Dokumentasi (foto/video), Catin menerima buku saku.</li>
+                        </ul>
+                        <strong>Nilai-nilai Dasar PNS:</strong>
+                        <p><strong>Berorientasi Pelayanan, Harmonis, Loyal.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 28: Matriks Kegiatan 7-8 -->
+        <section class="slide">
+            <h3 style="font-size: 2.5rem;">Matriks Aktualisasi (4/4)</h3>
+            <div class="matrix-item">
+                <h4>7. Pembuatan dan Peluncuran E-book "KUNCI"</h4>
+                <div class="matrix-item-content">
+                    <div class="evidence-photo">
+                        <img src="kegiatan 7.png" alt="Foto Dokumentasi E-Book" onerror="this.onerror=null;this.src='https://placehold.co/400x300/f5f5dc/1a2e1a?text=Eviden'">
+                    </div>
+                    <div class="matrix-details">
+                        <strong>Tahapan Kegiatan:</strong>
+                        <ul>
+                            <li>Proofreading akhir, konversi ke PDF, dan unggah.</li>
+                            <li>Menginformasikan ketersediaan e-book.</li>
+                        </ul>
+                        <strong>Output/Hasil:</strong>
+                        <ul>
+                            <li>E-book "KUNCI" (PDF), Publikasi peluncuran, Survey.</li>
+                        </ul>
+                        <strong>Nilai-nilai Dasar PNS:</strong>
+                        <p><strong>Akuntabel, Berorientasi Pelayanan, Smart ASN.</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div class="matrix-item">
+                <h4>8. Penyusunan Laporan Akhir Aktualisasi</h4>
+                <div class="matrix-item-content">
+                    <div class="evidence-photo">
+                        <img src="Kegiatan 8.jpg" alt="Foto Dokumentasi Laporan" onerror="this.onerror=null;this.src='https://placehold.co/400x300/f5f5dc/1a2e1a?text=Eviden'">
+                    </div>
+                    <div class="matrix-details">
+                        <strong>Tahapan Kegiatan:</strong>
+                        <ul>
+                            <li>Mengumpulkan semua bukti dukung & menyusun draf.</li>
+                            <li>Melakukan konsultasi dengan mentor dan coach.</li>
+                        </ul>
+                        <strong>Output/Hasil:</strong>
+                        <ul>
+                            <li>Bukti dukung, Draf laporan, Laporan Aktualisasi Final.</li>
+                        </ul>
+                        <strong>Nilai-nilai Dasar PNS:</strong>
+                        <p><strong>Kompeten, Loyal.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 29: Matriks Rekapitulasi -->
+        <section class="slide">
+            <h3 style="font-size: 2.2rem; text-align:center; width:100%; align-self:center; border-bottom:none; margin-bottom: 1.5rem;">Matriks Rekapitulasi Penerapan Nilai-Nilai<br>Dasar ASN BERAKHLAK</h3>
+            <table class="slide-table" style="font-size: 0.65rem; max-width: 1100px;">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Kegiatan</th>
+                        <th>Berorientasi Pelayanan</th>
+                        <th>Akuntabel</th>
+                        <th>Kompeten</th>
+                        <th>Harmonis</th>
+                        <th>Loyal</th>
+                        <th>Adaptif</th>
+                        <th>Kolaboratif</th>
+                        <th>Jumlah Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.</td>
+                        <td style="text-align: left;">Koordinasi Awal dengan Mentor/Atasan</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>✔️</td>
+                        <td></td>
+                        <td></td>
+                        <td>✔️</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>2.</td>
+                        <td style="text-align: left;">Studi Literatur dan Pengumpulan Referensi</td>
+                        <td></td>
+                        <td>✔️</td>
+                        <td>✔️</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>3.</td>
+                        <td style="text-align: left;">Penyusunan Naskah Konten Buku Saku "KUNCI"</td>
+                        <td></td>
+                        <td>✔️</td>
+                        <td>✔️</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>4.</td>
+                        <td style="text-align: left;">Pembuatan Desain dan Tata Letak (Layout)</td>
+                        <td>✔️</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>✔️</td>
+                        <td></td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>5.</td>
+                        <td style="text-align: left;">Mencetak dan Menyiapkan Buku Saku</td>
+                        <td></td>
+                        <td>✔️</td>
+                        <td>✔️</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>6.</td>
+                        <td style="text-align: left;">Implementasi Bimbingan dan Sosialisasi</td>
+                        <td>✔️</td>
+                        <td></td>
+                        <td></td>
+                        <td>✔️</td>
+                        <td>✔️</td>
+                        <td></td>
+                        <td></td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>7.</td>
+                        <td style="text-align: left;">Pembuatan dan Peluncuran E-book "KUNCI"</td>
+                        <td>✔️</td>
+                        <td>✔️</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>8.</td>
+                        <td style="text-align: left;">Penyusunan Laporan Akhir Aktualisasi</td>
+                        <td></td>
+                        <td>✔️</td>
+                        <td>✔️</td>
+                        <td></td>
+                        <td>✔️</td>
+                        <td></td>
+                        <td></td>
+                        <td>3</td>
+                    </tr>
+                    <tr class="highlight" style="font-size: 0.7rem;">
+                        <td colspan="2" style="text-align: center;"><strong>Jumlah Penerapan per Nilai</strong></td>
+                        <td><strong>3</strong></td>
+                        <td><strong>5</strong></td>
+                        <td><strong>4</strong></td>
+                        <td><strong>2</strong></td>
+                        <td><strong>2</strong></td>
+                        <td><strong>1</strong></td>
+                        <td><strong>1</strong></td>
+                        <td><strong>18</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Slide 30: Kendala dan Solusi -->
+        <section class="slide">
+            <h3>Kendala dan Solusi</h3>
+            <table class="slide-table" style="font-size: 0.8rem; max-width: 1000px;">
+                <thead>
+                    <tr>
+                        <th>Kegiatan</th>
+                        <th>Kendala</th>
+                        <th>Solusi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Mencetak dan Menyiapkan Buku Saku "KUNCI"</td>
+                        <td>1. Keterbatasan anggaran.<br>2. Peralatan cetak kantor kurang memadai untuk finishing.</td>
+                        <td>1. Mengoptimalkan fasilitas cetak kantor.<br>2. Melakukan finishing mandiri dengan alat sederhana.</td>
+                    </tr>
+                    <tr>
+                        <td>Melaksanakan Implementasi Bimbingan & Sosialisasi</td>
+                        <td>Kurangnya jadwal bimbingan di bulan Agustus.</td>
+                        <td>1. Menjadwalkan ulang implementasi ke bulan berikutnya.<br>2. Memaksimalkan sosialisasi e-book secara online.<br>3. Bekerja sama dengan penyuluh untuk distribusi bertahap.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Slide 30: E-Book "KUNCI" -->
+        <section class="slide">
+            <h3>E-Book "KUNCI"</h3>
+            <div class="content-split-image">
+                <div>
+                    <img src="e book.png" alt="Cover E-Book KUNCI" onerror="this.onerror=null;this.src='https://placehold.co/400x550/f5f5dc/1a2e1a?text=Cover'">
+                </div>
+                <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100%;">
+                    <p style="margin-bottom: 2rem;">Versi digital dari Buku Saku "KUNCI" kini tersedia untuk diakses kapan saja dan di mana saja.</p>
+                    <a href="https://online.flippingbook.com/view/794368510/1/" target="_blank" class="ebook-button">Buka E-Book</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 31: Video Rangkaian Aktualisasi -->
+        <section class="slide">
+            <h3>Video Rangkaian Aktualisasi</h3>
+            <div style="width: 90%; max-width: 960px; height: 540px; background-color: #000; border: 2px solid var(--secondary-color); border-radius: 10px; display: flex; justify-content: center; align-items: center; color: #fff; font-size: 1.5rem; flex-direction: column; text-align: center; padding: 1rem;">
+                <video src="Rangkaian Kegiatan Aktualisasi.mp4" controls style="width: 100%; height: 100%; object-fit: contain;"></video>
+                <!-- Properti 'object-fit: contain;' akan membuat video potret Anda pas di dalam bingkai lanskap tanpa distorsi. -->
+            </div>
+        </section>
+
+        <!-- Slide 32: Penutup / Terima Kasih -->
+        <section class="slide title-slide">
+            <h1>Terima Kasih</h1>
+            <h2>Semoga program "KUNCI" dapat menjadi salah satu kunci dalam membangun fondasi keluarga yang kokoh di Indonesia.</h2>
+            <p class="author" style="margin-top:2rem; font-size: 1.2rem; color: var(--text-light);">FADLI AZIS DARMANSYAH, S.AG</p>
+            <p class="institution" style="margin-top:0.5rem; font-size: 1rem;">KUA Kecamatan Sesayap</p>
+        </section>
+
+    </div>
+
+    <!-- Logo Placeholder -->
+    <div id="logo-container">
+        <img src="Kementerian_Agama_new_logo (1).png" alt="Logo Kemenag" onerror="this.onerror=null;this.src='https://placehold.co/80x80/ffffff/333333?text=Logo'">
+    </div>
+    
+    <!-- Navigation Controls -->
+    <div id="slide-counter">1 / 35</div>
+    <div id="controls">
+        <button id="prev-btn" class="nav-btn">Sebelumnya</button>
+        <button id="next-btn" class="nav-btn">Selanjutnya</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const nextBtn = document.getElementById('next-btn');
+            const prevBtn = document.getElementById('prev-btn');
+            const slideCounter = document.getElementById('slide-counter');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function showSlide(index) {
+                // Sembunyikan semua slide
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('active');
+                });
+
+                // Tampilkan slide yang dipilih
+                slides[index].classList.add('active');
+                
+                // Update counter
+                slideCounter.textContent = `${index + 1} / ${totalSlides}`;
+
+                // Update status tombol navigasi
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === totalSlides - 1;
+            }
+
+            function nextSlide() {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            }
+
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            }
+
+            // Event Listeners untuk Tombol
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+
+            // Event Listener untuk Keyboard (Arrow Keys)
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowRight') {
+                    nextSlide();
+                } else if (event.key === 'ArrowLeft') {
+                    prevSlide();
+                }
+            });
+
+            // Inisialisasi presentasi
+            showSlide(currentSlide);
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
